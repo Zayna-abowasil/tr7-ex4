@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نقاط – Point Class</title>
+  <style>
+    body{font-family:system-ui,Arial;padding:18px;max-width:900px;margin:auto}
+    fieldset{border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    label{font-size:.9rem;color:#333}
+    input{padding:8px;border:1px solid #ccc;border-radius:10px}
+    button{padding:10px 14px;border:0;border-radius:12px;cursor:pointer}
+    button{background:#0ea5e9;color:#fff}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #e5e7eb;padding:8px;text-align:center}
+    th{background:#f8fafc}
+    .muted{color:#64748b}
+  </style>
+  <script type="module" src="./scripts/index.js"></script>
+</head>
+<body>
+  <h1>מחלקת Point – اختبار الوظائف</h1>
+
+  <fieldset>
+    <legend>إدخال نقطتين</legend>
+    <div class="grid">
+      <label>نقطة 1 — X <input id="x1" type="number" value="3"></label>
+      <label>نقطة 1 — Y <input id="y1" type="number" value="4"></label>
+      <label>نقطة 2 — X <input id="x2" type="number" value="-2"></label>
+      <label>نقطة 2 — Y <input id="y2" type="number" value="5"></label>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button id="show">عرض المعلومات</button>
+      <button id="equalsBtn">مقارنة (equals)</button>
+      <button id="sameQBtn">نفس الربع؟</button>
+      <button id="distanceBtn">المسافة بين النقطتين</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>النتائج</legend>
+    <table>
+      <thead>
+        <tr>
+          <th>النقطة</th><th>القيمة</th><th>على محور؟</th><th>الربع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="muted">P1</td><td id="p1">—</td><td id="axis1">—</td><td id="quad1">—</td></tr>
+        <tr><td class="muted">P2</td><td id="p2">—</td><td id="axis2">—</td><td id="quad2">—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>متساويتان؟</strong> <span id="equals" class="muted">—</span></p>
+    <p><strong>نفس الربع؟</strong> <span id="sameQ" class="muted">—</span></p>
+    <p><strong>المسافة بين P1 و P2:</strong> <span id="distance" class="muted">—</span></p>
+  </fieldset>
+
+  <p class="muted">تلميح: إذا كانت النقطة على محور فلن يكون لها ربع (القيمة تكون "على محور").</p>
+</body>
+</html>
